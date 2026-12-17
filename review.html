@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><title>DeleteTweets · Review</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><strong class="logo">DeleteTweets</strong><small>Archive review · v2</small></header>
+<main>
+<input type="file" multiple id="pick" accept=".js,.json" hidden><input type="file" id="resume" accept=".json" hidden>
+<div id="message" class="notice" role="status"></div>
+<section id="start">
+<div id="intro"><div><div class="eyebrow">X archive · Local review</div>
+<h1>Review your posts.<br><span>Decide what stays.</span></h1>
+<p>Search your X archive on this computer. Build a shortlist, then check each post or prepare a deletion run. Opening an archive never deletes anything.</p>
+<div class="flex"><button class="primary" id="browse">Open post files</button><button id="try">Try six sample posts</button></div></div>
+<svg viewBox="0 0 268 235" aria-hidden="true"><g fill="#dee7fb" stroke="#bdceef" stroke-width="2"><path d="M14 150 147 78l108 58-134 76z"/><path d="M14 126 147 54l108 58-134 76z" fill="#e9f2ff"/><path d="m14 102 133-72 108 58-134 76Z" fill="white"/></g><g stroke-width="7" stroke-linecap="round" fill="none"><path d="m60 102 73-40" stroke="#5fc8fa"/><path d="m81 113 80-44" stroke="#726bfe"/><path d="m103 125 40-22" stroke="#cabfff"/></g><circle cx="193" cy="104" r="41" fill="#5438df"/><path d="m173 104 13 13 25-27" stroke="white" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<div class="how"><div><strong>1. Extract your X archive</strong><p>Select the extracted <code>data/tweets.js</code> or <code>tweet.js</code> file and any numbered post parts together. Leave messages and other files out.</p></div>
+<div><strong>2. Review the matches</strong><p>Adjust search terms and dates. Protect posts by keyword or ID. Add your pinned post ID manually. A match never counts as approval.</p></div>
+<div><strong>3. Save your place</strong><p>Save a local review file. Next time, open the same post files and load your saved decisions. Only deletion attempt IDs, times and results are saved automatically in this extension.</p></div></div>
+</section>
+<section hidden id="review">
+<div class="flex between"><div><h2 id="title">Review</h2><p class="hint" id="stats"></p></div><div class="flex">
+<button id="reveal" aria-expanded="false" aria-controls="filters">Filters</button><button id="import">Load progress</button><button class="primary" id="export">Save progress</button><button id="reset">Start over</button></div></div>
+<div class="grid">
+<aside id="filters">
+<label>Find any word or phrase<input id="terms" type="search" placeholder="word, phrase, @handle"></label>
+<p class="hint">Separate terms with commas. Clear to see all posts. Add a filter to enable bulk shortlisting. Matches are literal, case insensitive and include partial words.</p>
+<label>Post type<select id="kind"><option value="">All types</option><option>Reply</option><option>Post</option><option>Repost</option></select></label>
+<div class="dates"><label>From<input id="from" type="date"></label><label>Through<input id="through" type="date"></label></div>
+<p class="hint">Inclusive dates in Central time. “Post” includes quotes. Reposts are estimated from archived text.</p>
+<label>Protect any word or phrase<input id="safe" type="text"></label>
+<label>Protect IDs or post URLs<input id="ids" type="text" placeholder="Paste IDs or URLs"></label>
+<p class="hint">Use commas or spaces. Protected posts cannot enter the shortlist. Add pinned posts by ID.</p>
+<button id="clear">Show all dates, types and topics</button>
+<details id="help"><summary>Review and privacy</summary><p class="hint">Shortlist marks a potential removal. Only shortlisted posts in your current filters can enter the removal queue. Keep means keep it. Checked means you finished reviewing it on X. Review full threads and media on X before deciding. An archive may be incomplete or out of date.</p><p class="hint">Saved progress includes post IDs, choices and your filters. Keep it private. No post text or credentials are exported. Progress applies to matching IDs on reload.</p></details>
+</aside>
+<section><nav id="tabs" aria-label="Decision"></nav>
+<div class="flex between"><div id="counts" aria-live="polite"></div><button id="undo" disabled>Undo last choice</button></div>
+<div class="hint" id="rollup"></div>
+<div id="queue" class="flex"><button id="bulk">Shortlist filtered matches</button><button id="prepare" class="primary">Review removals</button></div>
+<div id="list"></div>
+<div class="flex between" id="paging"><button id="prev">Previous</button><span class="hint" id="current"></span><button id="next">Next</button></div></section>
+</div></section>
+<dialog id="modal" aria-labelledby="runTitle">
+<div class="flex between"><h2 id="runTitle">Review removals</h2><button id="close">Back to archive</button></div>
+<p>Only shortlisted posts within the current filters are eligible. Reposts and uncertain attempts stay out. Make sure you have the archive backed up.</p>
+<div id="runControls"><label>Signed-in X handle<input id="handle" autocomplete="off" placeholder="@handle" maxlength="16"></label>
+<label>Run size<select id="size"><option value="1">One post · start here</option><option value="10">Up to 10</option><option value="50">Up to 50</option><option value="all">All remaining matches</option></select></label>
+<button id="plan" class="primary">Build local preview</button></div>
+<div id="runInfo" role="status" class="notice"></div><div id="detail"></div>
+<div id="reviewPage" hidden><div class="flex"><button id="less">Previous</button><span id="part"></span><button id="more">Next</button></div></div>
+<div id="live" hidden>
+<p class="warning">X prohibits website automation and may permanently suspend the account. A deletion cannot be undone. Leave the work tab alone during the run.</p>
+<label class="check"><input id="pin" type="checkbox">I checked my pinned post and protected its ID if needed.</label>
+<button id="preflight">Check first post on X · no deletion</button>
+<div id="arm" hidden><label><span id="phrase"></span><input id="typed" autocomplete="off" spellcheck="false"></label>
+<button id="execute" class="danger" disabled>Delete reviewed posts</button></div>
+</div>
+<button hidden id="pause">Stop after the current step</button>
+</dialog>
+<footer>This file reads selected post data in memory. “Open on X” and the separate removal steps visit X. Deletion is irreversible. X prohibits website automation and may suspend your account. Reposts require manual review.</footer>
+</main>
+<script src="engine.js"></script><script src="driver.js"></script><script src="main.js"></script><script src="review.js"></script><script src="actions.js"></script></body></html>
